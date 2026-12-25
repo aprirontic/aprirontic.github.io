@@ -1,167 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aprirontic | App development, software testing and data cleaning</title>
-<meta name="description" content="Aprirontic builds small business apps, tests software manually or with automation, and turns messy data into clean, usable formats.">
-<link rel="icon" type="image/png" href="data:image/png;base64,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">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Montserrat:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--navy:#142443;--blue:#2DA8D9;--green:#17A848;--mist:#EEF4F7;--line:#D5E0E8;--ink:#17283A;--mute:#53667A;--paper:#fff;
---head:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink);background:var(--paper)}
-a{color:#1470A8}
-:focus-visible{outline:3px solid #1470A8;outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{font-family:Montserrat,var(--head);font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo{display:block;width:44px;height:44px}
-nav a{margin-left:24px;color:var(--mute);text-decoration:none;font-weight:600;font-size:16px}
-nav a:hover{color:var(--navy)}
-.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-h1{font-family:var(--head);font-weight:800;font-size:clamp(36px,5.2vw,58px);line-height:1.05;color:var(--navy);margin:0 0 20px;letter-spacing:-.02em}
-.lead{font-size:20px;color:var(--mute);max-width:34em;margin:0 0 28px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{font:600 17px var(--body);padding:13px 22px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:#fff;text-decoration:none;cursor:pointer;display:inline-block}
-.btn:hover{background:#21407A}
-.btn.alt{background:#fff;color:var(--navy)}
-.btn.alt:hover{background:var(--mist)}
-.btn.wa{background:var(--green);border-color:var(--green)}
-.btn.wa:hover{background:#158557}
-.run{background:var(--navy);color:#DCE8F3;border-radius:10px;padding:20px 22px;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:14px;line-height:1.5}
-.run p{margin:0 0 12px;color:#8FB0CF}
-.run div{display:flex;gap:10px;padding:8px 0;border-top:1px solid #254766}
-.ok{color:#4ADE9A;flex:none;width:3.4em}
-.bug{color:#FFB74D;flex:none;width:3.4em}
-.run small{display:block;color:#8FB0CF;font-size:12.5px}
-section{padding:64px 0;border-top:1px solid var(--line)}
-h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,3.4vw,36px);line-height:1.15;color:var(--navy);margin:0 0 28px;letter-spacing:-.01em}
-.rows{display:grid;gap:0}
-.row{display:grid;grid-template-columns:240px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
-.row:last-child{border-bottom:1px solid var(--line)}
-.row h3{font-family:var(--head);font-size:22px;color:var(--navy);margin:0}
-.row p{margin:0;color:var(--mute);max-width:36em}
-.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.steps li{counter-increment:s;border-top:4px solid var(--green);padding-top:16px}
-.steps li:nth-child(2){border-color:var(--blue)}
-.steps li:nth-child(3){border-color:var(--navy)}
-.steps li::before{content:"Step " counter(s);display:block;font-weight:600;color:var(--mute);font-size:15px;margin-bottom:4px}
-.steps b{font-family:var(--head);font-size:20px;color:var(--navy);display:block;margin-bottom:6px}
-.steps span{color:var(--mute)}
-.contact{background:var(--mist)}
-.contact .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px}
-form{display:grid;gap:16px}
-label{font-weight:600;font-size:16px;display:grid;gap:6px;color:var(--navy)}
-input,select,textarea{font:400 17px var(--body);padding:12px 14px;border:1.5px solid #B7C6D3;border-radius:8px;background:#fff;color:var(--ink);width:100%}
-textarea{min-height:130px;resize:vertical}
-.hp{position:absolute;left:-9999px}
-#status{min-height:1.6em;font-weight:600}
-.note{margin:0;font-size:15px;color:var(--mute)}
-#status.good{color:var(--green)}
-#status.bad{color:#B3261E}
-footer{padding:28px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-@media(max-width:820px){.hero,.contact .wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:8px}.steps{grid-template-columns:1fr}nav a:not(.keep){display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="APRIRONTIC GROUPS builds technology products and practical business solutions through Aprirontic Labs and Rootera Farming.">
+  <title>APRIRONTIC GROUPS | Build Smart. Move Fast.</title>\n  <link rel="icon" type="image/jpeg" href="aprirontic-logo-mark.jpg">
+  <style>
+    :root{--navy:#101b3c;--blue:#3157d5;--cyan:#4c9ee8;--green:#2e9b69;--ink:#17213b;--muted:#65708a;--line:#e6eaf2;--paper:#f7f9fd;--white:#fff}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.08em;color:var(--navy)}
+    .brand-logo{width:48px;height:48px;object-fit:contain;border-radius:10px;background:#fff}
+    .brand small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted);font-weight:700;margin-top:-3px}
+    nav{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:650;color:#4d5871}nav a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 21px;font-weight:750;font-size:13px;background:var(--blue);color:white;border:0;cursor:pointer;box-shadow:0 8px 20px #3157d52b}
+    .btn:hover{background:#2446bb}.btn-outline{background:white;color:var(--navy);border:1px solid #dce3f0;box-shadow:none}
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 20%,#dbeaff 0,transparent 34%),linear-gradient(120deg,#f7f9ff,#eef4ff 58%,#f8fbff);padding:104px 0 96px}
+    .hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid #b9cafa;border-radius:50%;right:-140px;top:-170px;box-shadow:0 0 0 48px #3157d508,0 0 0 96px #3157d506}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;position:relative;z-index:1}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--blue);font-size:11px;font-weight:850;letter-spacing:.19em;text-transform:uppercase}
+    .dot{width:7px;height:7px;background:var(--green);border-radius:50%}
+    h1{font-size:clamp(43px,6vw,70px);line-height:1.04;letter-spacing:-.055em;color:var(--navy);margin:22px 0}
+    h1 span{background:linear-gradient(90deg,var(--blue),#39a5c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{font-size:17px;color:#5d6882;max-width:610px;margin:0 0 30px}.actions{display:flex;gap:12px;flex-wrap:wrap}
+    .visual{min-height:360px;position:relative;display:grid;place-items:center}
+    .orbit{width:310px;height:310px;border:1px solid #b7c9f3;border-radius:50%;position:absolute;transform:rotate(-24deg)}
+    .orbit:before,.orbit:after{content:"";position:absolute;inset:25px;border:1px solid #cbd8f4;border-radius:50%}.orbit:after{inset:55px}
+    .core{width:210px;height:210px;border-radius:42px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 28px 70px #2349a522;transform:rotate(-5deg);border:1px solid #e8edf7}.hero-logo{width:100%;height:100%;object-fit:contain;padding:10px}
+    .float-card{position:absolute;background:white;border:1px solid #e5eaf4;border-radius:16px;padding:14px 17px;box-shadow:0 16px 40px #1c37621a;font-size:12px;font-weight:750;color:var(--navy)}
+    .float-card small{display:block;color:#7a8499;font-weight:550}.fc1{top:38px;right:0}.fc2{bottom:38px;left:0}
+    section{padding:88px 0}.section-head{max-width:680px;margin-bottom:38px}.section-head .eyebrow{margin-bottom:12px}h2{font-size:clamp(30px,4vw,43px);line-height:1.12;letter-spacing:-.04em;color:var(--navy);margin:0 0 14px}.section-head p{color:var(--muted);margin:0}
+    .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}.about-copy{color:var(--muted);font-size:15px}.values{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}.value{padding:17px;border:1px solid var(--line);border-radius:14px}.value b{display:block;color:var(--navy);font-size:14px}.value span{font-size:12px;color:var(--muted)}
+    .companies{background:var(--paper)}.company-grid,.product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .company-card,.product-card{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;transition:.2s}.company-card:hover,.product-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px #14264b0d}
+    .company-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:white;font-size:20px;font-weight:850;background:linear-gradient(135deg,var(--blue),#56a9dc);margin-bottom:22px}.company-card:nth-child(2) .company-icon{background:linear-gradient(135deg,#24734e,#75b96a)}
+    .company-card h3,.product-card h3{margin:0 0 8px;color:var(--navy);font-size:21px}.company-card p,.product-card p{margin:0;color:var(--muted);font-size:14px}
+    .products{background:white}.product-grid{grid-template-columns:repeat(3,1fr)}.product-card{padding:25px;min-height:225px}.product-type{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:850;margin-bottom:25px}.product-card:nth-child(3) .product-type{color:var(--green)}
+    .approach{background:linear-gradient(120deg,#111d40,#1c3670);color:white}.approach h2{color:white}.approach .section-head p{color:#c1cbe0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border:1px solid #ffffff2b;border-radius:18px;padding:24px}.step-no{font-size:12px;color:#91b9ff;font-weight:850;letter-spacing:.14em}.step h3{font-size:17px;margin:12px 0 7px}.step p{font-size:13px;color:#c1cbe0;margin:0}
+    .contact{background:var(--paper)}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px}.contact-info p{color:var(--muted)}.contact-email{display:inline-block;color:var(--blue);font-weight:750;margin-top:12px}
+    form{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:15px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:12px;font-weight:750;color:#3e4962;display:block;margin-bottom:6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce2ed;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);background:#fff}textarea{min-height:115px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #3157d52b;border-color:var(--blue)}.fine{font-size:11px;color:#818ba0;margin:0}
+    footer{background:#0e1834;color:#d9e1f3;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:12px}.foot strong{letter-spacing:.12em}.foot span{color:#9eabc7}
+    @media(max-width:800px){nav{gap:13px;font-size:12px}.nav>.btn{display:none}.hero-grid,.about,.contact-grid{grid-template-columns:1fr}.hero{padding:76px 0}.visual{min-height:300px}.company-grid{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.about{gap:25px}}
+    @media(max-width:560px){.wrap{width:min(100% - 32px,1160px)}.nav{height:68px}.brand{font-size:13px}nav{gap:10px}nav a:nth-child(2),nav a:nth-child(3){display:none}.hero{padding:65px 0}.visual{transform:scale(.86);margin:-15px 0}.company-grid,.values,.field-row{grid-template-columns:1fr}section{padding:65px 0}.foot{align-items:flex-start;flex-direction:column}.company-card{padding:22px}}
+  </style>
 </head>
 <body>
-<header><div class="wrap">
-<a class="brand" href="#top"><img class="logo" src="data:image/png;base64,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" alt="" width="44" height="44">Aprirontic</a>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#process">How we work</a><a class="keep" href="#enquiry">Enquire</a></nav>
-</div></header>
-
-<main id="top">
-<div class="wrap hero">
-<div>
-<h1>We build it, test it and clean up the data.</h1>
-<p class="lead">Aprirontic builds apps for small businesses, tests your software manually or with automation, and turns messy data into the format you need. You get a working tool, a clear report or a clean file, at a fixed scope.</p>
-<div class="btns"><a class="btn" href="#enquiry">Send an enquiry</a><a class="btn alt" href="#services">See what we do</a></div>
-</div>
-<div class="run" role="img" aria-label="Sample test run showing passed checks and one bug found">
-<p>Sample test run</p>
-<div><span class="ok">PASS</span><span>Sign-in with valid details</span></div>
-<div><span class="ok">PASS</span><span>Add item to cart</span></div>
-<div><span class="bug">BUG</span><span>Payment retry charges twice<small>Severity: high. Steps to reproduce included.</small></span></div>
-<div><span class="ok">PASS</span><span>Order confirmation email</span></div>
-</div>
-</div>
-
-<section id="services"><div class="wrap">
-<h2>What we do</h2>
-<div class="rows">
-<div class="row"><h3>App development</h3><p>Small web apps and internal tools for your business, built around your process: HR, attendance, approvals, trackers and dashboards. We test each one before we hand it over.</p></div>
-<div class="row"><h3>Software testing</h3><p>Manual or automated testing, depending on what your project needs. Test plans, test cases, regression and API checks for web and mobile apps. Every finding comes with how to reproduce it and how serious it is.</p></div>
-<div class="row"><h3>Data cleaning</h3><p>Messy spreadsheets and exports turned into proper, consistent formats: duplicates removed, columns fixed, dates and names standardised, ready for your tools or reports.</p></div>
-</div>
-</div></section>
-
-<section id="process"><div class="wrap">
-<h2>How we work</h2>
-<ol class="steps">
-<li><b>Tell us what you need</b><span>Send an enquiry with a few lines about your app, tests or data, and your deadline.</span></li>
-<li><b>Agree the scope and price</b><span>We reply with a fixed scope and a fixed price before any work starts.</span></li>
-<li><b>Get the result</b><span>We deliver the app, the report or the clean data and walk you through it.</span></li>
-</ol>
-</div></section>
-
-<section id="enquiry" class="contact"><div class="wrap">
-<div>
-<h2>Send an enquiry</h2>
-<p style="color:var(--mute);margin:0">Tell us what you need and we will reply to the contact details you give.</p>
-<p style="margin:16px 0 0">Prefer email? Write to <a href="mailto:aprirontic.support@gmail.com">aprirontic.support@gmail.com</a>.</p>
-</div>
-<form id="f" novalidate>
-<label>Your name<input name="name" autocomplete="name" required></label>
-<label>Email or phone<input name="contact" autocomplete="email" required></label>
-<label>What do you need?
-<select name="service"><option>App development</option><option>Software testing</option><option>Data cleaning</option><option>Not sure yet</option></select></label>
-<label>Tell us about your project<textarea name="message" required></textarea></label>
-<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="btns"><button class="btn" type="submit">Send enquiry</button></div>
-<div id="status" role="status" aria-live="polite"></div>
-<p class="note">We use your details only to reply to your enquiry.</p>
-</form>
-</div></section>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="APRIRONTIC GROUPS home"><img class="brand-logo" src="aprirontic-logo-mark.jpg" alt="APRIRONTIC logo"><span>APRIRONTIC<small>GROUPS</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#companies">Companies</a><a href="#products">Products</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Enquire now</a>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> APRIRONTIC GROUPS</div>
+        <h1>Build Smart.<br><span>Move Fast.</span></h1>
+        <p>Building practical technology and business solutions through focused companies and products designed to solve real-world challenges.</p>
+        <div class="actions"><a class="btn" href="#companies">Explore our companies</a><a class="btn btn-outline" href="#contact">Start an enquiry</a></div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="orbit"></div><div class="core"><img src="aprirontic-logo-mark.jpg" alt="" class="hero-logo"></div>
+        <div class="float-card fc1">Technology <small>Ideas into useful products</small></div>
+        <div class="float-card fc2">Innovation <small>Built around real needs</small></div>
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <div class="wrap about">
+      <div class="section-head"><div class="eyebrow">Who we are</div><h2>One group. Two focused companies.</h2></div>
+      <div class="about-copy">
+        <p>APRIRONTIC GROUPS is a growing business group bringing together technology innovation and practical, sustainable business initiatives. Through Aprirontic Labs and Rootera Farming, the group develops solutions across digital products, software and modern farming.</p>
+        <p>Our approach is grounded in understanding real requirements, building with purpose and continuously improving the solutions we deliver.</p>
+        <div class="values"><div class="value"><b>Build with purpose</b><span>Solutions shaped around real needs.</span></div><div class="value"><b>Move with focus</b><span>Clear execution and continuous improvement.</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="companies" id="companies">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Our companies</div><h2>Focused teams. Meaningful work.</h2><p>Our group operates through two companies with distinct areas of focus.</p></div>
+      <div class="company-grid">
+        <article class="company-card"><div class="company-icon">AL</div><h3>Aprirontic Labs</h3><p>Technology, software products and digital solutions. Aprirontic Labs focuses on designing and developing practical applications that help organisations work smarter.</p></article>
+        <article class="company-card"><div class="company-icon">RF</div><h3>Rootera Farming</h3><p>A modern farming initiative focused on farm operations, crop management and technology-enabled agricultural practices.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Our products</div><h2>Solutions designed for everyday operations.</h2><p>A growing portfolio of products built to simplify business and operational workflows.</p></div>
+      <div class="product-grid">
+        <article class="product-card"><div class="product-type">Business productivity</div><h3>Fees Remainder</h3><p>A fee tracking and reminder solution designed to help organisations monitor dues and follow up on payments.</p></article>
+        <article class="product-card"><div class="product-type">Healthcare technology</div><h3>CentriqHMS</h3><p>A hospital management solution designed to bring key healthcare administration and operational workflows together.</p></article>
+        <article class="product-card"><div class="product-type">Agriculture technology</div><h3>Farm Management</h3><p>A farm operations management solution for organising crop activities, expenses, income and day-to-day farm records.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Our approach</div><h2>From an idea to a useful outcome.</h2><p>We focus on clarity, practical execution and continuous improvement.</p></div>
+      <div class="steps">
+        <div class="step"><div class="step-no">01 / UNDERSTAND</div><h3>Understand the need</h3><p>We begin by understanding the problem, the people involved and the outcome required.</p></div>
+        <div class="step"><div class="step-no">02 / BUILD</div><h3>Design and develop</h3><p>We shape the right approach and build solutions around the agreed requirements.</p></div>
+        <div class="step"><div class="step-no">03 / IMPROVE</div><h3>Deliver and improve</h3><p>We review, refine and improve our solutions as needs evolve.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Contact us</div><h2>Have an idea or enquiry?</h2>
+        <p>Tell us what you are looking to build, improve or explore. Our team will get back to you using the contact details you provide.</p>
+        <p><strong>Email</strong><br><a class="contact-email" href="mailto:aprirontic.support@gmail.com">aprirontic.support@gmail.com</a></p>
+        <p><strong>Location</strong><br>Chennai, India</p>
+      </div>
+      <form id="enquiryForm">
+        <div class="field-row">
+          <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div><label for="contactDetail">Email or phone</label><input id="contactDetail" name="contact" autocomplete="email" required></div>
+        </div>
+        <div><label for="interest">What do you need?</label><select id="interest" name="interest" required><option value="">Select an enquiry type</option><option>Aprirontic Labs</option><option>Rootera Farming</option><option>Fees Remainder</option><option>CentriqHMS</option><option>Farm Management</option><option>Partnership or general enquiry</option></select></div>
+        <div><label for="message">Tell us about your enquiry</label><textarea id="message" name="message" required></textarea></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="fine">Your details will be used only to respond to your enquiry. Selecting Send opens your email app with the enquiry prepared for you.</p>
+      </form>
+    </div>
+  </section>
 </main>
-
-<footer><div class="wrap"><span>&copy; <span id="y"></span> Aprirontic. Build Smart. Move Fast.</span><span>Chennai, India</span></div></footer>
-
+<footer><div class="wrap foot"><strong>APRIRONTIC GROUPS</strong><span>© <span id="year"></span> APRIRONTIC GROUPS. Build Smart. Move Fast. · Chennai, India</span></div></footer>
 <script>
-/* ===== SET BEFORE PUBLISHING ===== */
-var CONFIG = {
-  WEB3FORMS_KEY: "968ca4ee-95dc-4f17-8140-a1d1714d79de",                         // free access key from web3forms.com: enquiries go straight to your inbox
-  EMAIL: "aprirontic.support@gmail.com"      // fallback when no key is set
-};
-/* ============================================= */
-document.getElementById("y").textContent = new Date().getFullYear();
-var f = document.getElementById("f"), st = document.getElementById("status");
-function say(t, ok){ st.textContent = t; st.className = ok ? "good" : "bad"; }
-function data(){ var d = new FormData(f); return {name:(d.get("name")||"").trim(), contact:(d.get("contact")||"").trim(), service:d.get("service"), message:(d.get("message")||"").trim()}; }
-function valid(d){ if(!d.name||!d.contact||!d.message){ say("Please fill in your name, contact details and message.", false); return false; } return true; }
-function text(d){ return "Enquiry from "+d.name+"\nContact: "+d.contact+"\nService: "+d.service+"\n\n"+d.message; }
-f.addEventListener("submit", function(e){
-  e.preventDefault();
-  if(f.botcheck.checked) return;
-  var d = data(); if(!valid(d)) return;
-  if(!CONFIG.WEB3FORMS_KEY){
-    if(!CONFIG.EMAIL){ say("The enquiry form is not set up yet. Add your Web3Forms key.", false); return; }
-    window.location.href = "mailto:"+CONFIG.EMAIL+"?subject="+encodeURIComponent("Aprirontic enquiry: "+d.service)+"&body="+encodeURIComponent(text(d));
-    say("Your email app should open with the enquiry ready to send.", true); return;
-  }
-  say("Sending...", true);
-  fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-    body:JSON.stringify({access_key:CONFIG.WEB3FORMS_KEY,subject:"Aprirontic enquiry: "+d.service,name:d.name,email:d.contact,message:text(d)})})
-  .then(function(r){return r.json();})
-  .then(function(j){ if(j.success){ say("Thank you. Your enquiry has been sent.", true); f.reset(); } else { say("Could not send. Please try again in a few minutes.", false); } })
-  .catch(function(){ say("Could not send. Please try again in a few minutes.", false); });
-});
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const data = new FormData(this);
+    const subject = encodeURIComponent('APRIRONTIC Website Enquiry - ' + data.get('interest'));
+    const body = encodeURIComponent(
+      'Name: ' + data.get('name') + '\\n' +
+      'Email or phone: ' + data.get('contact') + '\\n' +
+      'Enquiry type: ' + data.get('interest') + '\\n\\n' +
+      'Message:\\n' + data.get('message')
+    );
+    window.location.href = 'mailto:aprirontic.support@gmail.com?subject=' + subject + '&body=' + body;
+  });
 </script>
 </body>
 </html>
