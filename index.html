@@ -39,7 +39,7 @@
     .products{background:white}.product-grid{grid-template-columns:repeat(3,1fr)}.product-card{padding:25px;min-height:225px}.product-type{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:850;margin-bottom:25px}.product-card:nth-child(3) .product-type{color:var(--green)}
     .approach{background:linear-gradient(120deg,#111d40,#1c3670);color:white}.approach h2{color:white}.approach .section-head p{color:#c1cbe0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border:1px solid #ffffff2b;border-radius:18px;padding:24px}.step-no{font-size:12px;color:#91b9ff;font-weight:850;letter-spacing:.14em}.step h3{font-size:17px;margin:12px 0 7px}.step p{font-size:13px;color:#c1cbe0;margin:0}
     .contact{background:var(--paper)}.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px}.contact-info p{color:var(--muted)}.contact-email{display:inline-block;color:var(--blue);font-weight:750;margin-top:12px}
-    form{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:15px}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:12px;font-weight:750;color:#3e4962;display:block;margin-bottom:6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce2ed;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);background:#fff}textarea{min-height:115px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #3157d52b;border-color:var(--blue)}.fine{font-size:11px;color:#818ba0;margin:0}
+    form{background:white;border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:15px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}#formStatus{min-height:1.4em}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{font-size:12px;font-weight:750;color:#3e4962;display:block;margin-bottom:6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dce2ed;border-radius:10px;font:inherit;font-size:13px;color:var(--ink);background:#fff}textarea{min-height:115px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #3157d52b;border-color:var(--blue)}.fine{font-size:11px;color:#818ba0;margin:0}
     footer{background:#0e1834;color:#d9e1f3;padding:30px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:12px}.foot strong{letter-spacing:.12em}.foot span{color:#9eabc7}
     @media(max-width:800px){nav{gap:13px;font-size:12px}.nav>.btn{display:none}.hero-grid,.about,.contact-grid{grid-template-columns:1fr}.hero{padding:76px 0}.visual{min-height:300px}.company-grid{grid-template-columns:1fr 1fr}.product-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.about{gap:25px}}
     @media(max-width:560px){.wrap{width:min(100% - 32px,1160px)}.nav{height:68px}.brand{font-size:13px}nav{gap:10px}nav a:nth-child(2),nav a:nth-child(3){display:none}.hero{padding:65px 0}.visual{transform:scale(.86);margin:-15px 0}.company-grid,.values,.field-row{grid-template-columns:1fr}section{padding:65px 0}.foot{align-items:flex-start;flex-direction:column}.company-card{padding:22px}}
@@ -118,15 +118,17 @@
         <p><strong>Email</strong><br><a class="contact-email" href="mailto:aprirontic.support@gmail.com">aprirontic.support@gmail.com</a></p>
         <p><strong>Location</strong><br>Chennai, India</p>
       </div>
-      <form id="enquiryForm">
+      <form id="enquiryForm" novalidate>
         <div class="field-row">
           <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
           <div><label for="contactDetail">Email or phone</label><input id="contactDetail" name="contact" autocomplete="email" required></div>
         </div>
         <div><label for="interest">What do you need?</label><select id="interest" name="interest" required><option value="">Select an enquiry type</option><option>Aprirontic Labs</option><option>Rootera Farming</option><option>Fees Remainder</option><option>CentriqHMS</option><option>Farm Management</option><option>Partnership or general enquiry</option></select></div>
         <div><label for="message">Tell us about your enquiry</label><textarea id="message" name="message" required></textarea></div>
-        <button class="btn" type="submit">Send enquiry</button>
-        <p class="fine">Your details will be used only to respond to your enquiry. Selecting Send opens your email app with the enquiry prepared for you.</p>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="submitEnquiry" type="submit">Submit enquiry</button>
+        <p class="fine">Your enquiry will be sent directly to APRIRONTIC. You will see a confirmation here after successful submission.</p>
+        <p class="fine" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -134,17 +136,52 @@
 <footer><div class="wrap foot"><strong>APRIRONTIC GROUPS</strong><span>© <span id="year"></span> APRIRONTIC GROUPS. Build Smart. Move Fast. · Chennai, India</span></div></footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+
+  const enquiryForm = document.getElementById('enquiryForm');
+  const formStatus = document.getElementById('formStatus');
+  const submitButton = document.getElementById('submitEnquiry');
+
+  enquiryForm.addEventListener('submit', async function (e) {
     e.preventDefault();
-    const data = new FormData(this);
-    const subject = encodeURIComponent('APRIRONTIC Website Enquiry - ' + data.get('interest'));
-    const body = encodeURIComponent(
-      'Name: ' + data.get('name') + '\\n' +
-      'Email or phone: ' + data.get('contact') + '\\n' +
-      'Enquiry type: ' + data.get('interest') + '\\n\\n' +
-      'Message:\\n' + data.get('message')
-    );
-    window.location.href = 'mailto:aprirontic.support@gmail.com?subject=' + subject + '&body=' + body;
+    formStatus.textContent = '';
+
+    if (!enquiryForm.reportValidity()) return;
+    if (document.getElementById('website').value.trim() !== '') return;
+
+    const data = new FormData(enquiryForm);
+    const payload = {
+      name: data.get('name'),
+      contact: data.get('contact'),
+      interest: data.get('interest'),
+      message: data.get('message'),
+      _subject: 'New APRIRONTIC Website Enquiry - ' + data.get('interest'),
+      _template: 'table',
+      _honey: data.get('_honey')
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Submitting...';
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/aprirontic.support@gmail.com', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (!response.ok || result.success === false) {
+        throw new Error(result.message || 'Submission failed');
+      }
+      formStatus.textContent = 'Thank you. Your enquiry has been submitted successfully.';
+      formStatus.style.color = '#218653';
+      enquiryForm.reset();
+    } catch (error) {
+      formStatus.textContent = 'We could not submit your enquiry right now. Please try again later or email aprirontic.support@gmail.com.';
+      formStatus.style.color = '#b3261e';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit enquiry';
+    }
   });
 </script>
 </body>
